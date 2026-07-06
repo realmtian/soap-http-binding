@@ -5,13 +5,12 @@ use Meng\Soap\HttpBinding\RequestException;
 use Laminas\Diactoros\Stream;
 use Laminas\Diactoros\RequestFactory;
 use Laminas\Diactoros\StreamFactory;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class RequestBuilderTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function soap11Request()
     {
         $builder = new RequestBuilder(new StreamFactory(), new RequestFactory());
@@ -29,9 +28,7 @@ class RequestBuilderTest extends TestCase
         $this->assertEquals('http://www.endpoint.com', (string)$request->getUri());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function soap11RequestHttpGetBinding()
     {
         $builder = new RequestBuilder(new StreamFactory(), new RequestFactory());
@@ -43,9 +40,7 @@ class RequestBuilderTest extends TestCase
             ->getSoapHttpRequest();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function soap12Request()
     {
         $builder = new RequestBuilder(new StreamFactory(), new RequestFactory());
@@ -63,9 +58,7 @@ class RequestBuilderTest extends TestCase
         $this->assertEquals('http://www.endpoint.com', (string)$request->getUri());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function soap12RequestPutMethod()
     {
         $builder = new RequestBuilder(new StreamFactory(), new RequestFactory());
@@ -78,9 +71,7 @@ class RequestBuilderTest extends TestCase
             ->getSoapHttpRequest();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function soap12RequestGetMethod()
     {
         $stream = fopen('php://temp', 'w');
@@ -102,9 +93,7 @@ class RequestBuilderTest extends TestCase
         $this->assertEquals('', $request->getBody()->getContents());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function soapNoEndpoint()
     {
         $builder = new RequestBuilder(new StreamFactory(), new RequestFactory());
@@ -112,9 +101,7 @@ class RequestBuilderTest extends TestCase
         $builder->setSoapMessage(new Stream(fopen('php://temp', 'r')))->getSoapHttpRequest();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function soapNoMessage()
     {
         $builder = new RequestBuilder(new StreamFactory(), new RequestFactory());
@@ -122,9 +109,7 @@ class RequestBuilderTest extends TestCase
         $builder->setEndpoint('http://www.endpoint.com')->getSoapHttpRequest();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function resetAllAfterFailure()
     {
         $builder = new RequestBuilder(new StreamFactory(), new RequestFactory());

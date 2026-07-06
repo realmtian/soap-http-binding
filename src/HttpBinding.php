@@ -33,7 +33,7 @@ class HttpBinding
      * @return RequestInterface
      * @throws RequestException         If SOAP HTTP binding failed using the given parameters.
      */
-    public function request($name, array $arguments, array $options = null, $inputHeaders = null)
+    public function request($name, array $arguments, ?array $options = null, $inputHeaders = null)
     {
         $soapRequest = $this->interpreter->request($name, $arguments, $options, $inputHeaders);
         if ($soapRequest->getSoapVersion() == '1') {
@@ -67,7 +67,7 @@ class HttpBinding
      * @return mixed
      * @throws \SoapFault                           If the SOAP message contains SOAP faults.
      */
-    public function response(ResponseInterface $response, $name, array &$outputHeaders = null)
+    public function response(ResponseInterface $response, $name, ?array &$outputHeaders = null)
     {
         return $this->interpreter->response($response->getBody()->__toString(), $name, $outputHeaders);
     }

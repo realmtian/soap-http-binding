@@ -7,13 +7,12 @@ use Meng\Soap\Interpreter;
 use Laminas\Diactoros\RequestFactory;
 use Laminas\Diactoros\Response;
 use Laminas\Diactoros\StreamFactory;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class HttpBindingTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function soap11()
     {
         $interpreter = new Interpreter(dirname(__FILE__) . DIRECTORY_SEPARATOR . 'wsdl' . DIRECTORY_SEPARATOR . 'airport.wsdl', ['soap_version' => SOAP_1_1]);
@@ -40,12 +39,10 @@ EOD;
         $stream->rewind();
         $response = new Response($stream, 200, ['Content-Type' => 'text/xml; charset=utf-8']);
         $response = $httpBinding->response($response, 'GetAirportInformationByCountry');
-        $this->assertObjectHasAttribute('GetAirportInformationByCountryResult', $response);
+        $this->assertObjectHasProperty('GetAirportInformationByCountryResult', $response);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function soap12()
     {
         $interpreter = new Interpreter(dirname(__FILE__) . DIRECTORY_SEPARATOR . 'wsdl' . DIRECTORY_SEPARATOR . 'uszip.wsdl', ['soap_version' => SOAP_1_2]);
@@ -73,18 +70,16 @@ EOD;
         $stream->rewind();
         $response = new Response($stream, 200, ['Content-Type' => 'Content-Type: application/soap+xml; charset=utf-8']);
         $response = $httpBinding->response($response, 'GetInfoByCity');
-        $this->assertObjectHasAttribute('GetInfoByCityResult', $response);
+        $this->assertObjectHasProperty('GetInfoByCityResult', $response);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function requestBindingFailed()
     {
         $interpreter = new Interpreter(null, ['uri' => '', 'location' => '']);
         $builderMock = $this->getMockBuilder('Meng\Soap\HttpBinding\RequestBuilder')
             ->disableOriginalConstructor()
-            ->setMethods(['getSoapHttpRequest'])
+            ->onlyMethods(['getSoapHttpRequest'])
             ->getMock();
         $builderMock->method('getSoapHttpRequest')->willThrowException(new RequestException());
 

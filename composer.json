@@ -10,13 +10,13 @@
         }
     ],
     "require": {
-        "php": ">=7.1.0",
-        "psr/http-factory": "~1.0",
-        "meng-tian/php-soap-interpreter": "~2.0"
+        "php": "^8.2",
+        "psr/http-factory": "^1.1",
+        "meng-tian/php-soap-interpreter": "^2.1"
     },
     "require-dev": {
-        "phpunit/phpunit": "~7.0|~9.3",
-        "laminas/laminas-diactoros": "^2.0"
+        "phpunit/phpunit": "^11.5",
+        "laminas/laminas-diactoros": "^3.8"
     },
     "autoload": {
         "psr-4": {
