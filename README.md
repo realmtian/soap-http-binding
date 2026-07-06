@@ -3,11 +3,13 @@
 This library binds `SOAP 1.1` and `SOAP 1.2` messages to PSR-7 HTTP messages.
 
 ## Requirement
-PHP 7.1
+
+PHP 8.2 or newer. PHP 7.x and PHP 8.0-8.1 remain available only through older
+releases.
 
 ## Install
 ```
-composer require meng-tian/soap-http-binding
+composer require meng-tian/soap-http-binding:^0.4.2
 ```
 
 ## Usage
@@ -108,7 +110,12 @@ Accept: application/soap+xml
 Host: www.endpoint.com
 ```
 
+## Testing
+
+```sh
+composer install
+vendor/bin/phpunit
+```
 
 ## License
 This library is released under [MIT](https://github.com/meng-tian/soap-http-binding/blob/master/LICENSE) license.
-
